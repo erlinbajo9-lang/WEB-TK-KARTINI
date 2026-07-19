@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TK Kartini — Kadolokatapi, Wolio, Baubau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-pink:#FFD6E8;
+    --sky-lav:#DCE6FF;
+    --sky-blue:#8FD6FF;
+    --bubblegum:#FF5FA0;
+    --bubblegum-dark:#E8438A;
+    --sun:#FFD166;
+    --mint:#7BD9AE;
+    --plum:#3A2450;
+    --plum-soft:#6B5480;
+    --paper:#FFF8FB;
+    --card:#FFFFFF;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --shadow:0 14px 30px -12px rgba(232,67,138,.28);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand',sans-serif;
+    color:var(--plum);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Baloo 2',cursive;
+    font-weight:700;
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Quicksand',sans-serif;font-weight:700;
+    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--bubblegum-dark);
+    background:var(--sky-pink);
+    padding:6px 16px;border-radius:999px;
+    margin-bottom:14px;
+  }
+  .section-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.15;}
+  .section-head p{color:var(--plum-soft);margin-top:12px;font-size:1.02rem;}
+  section{padding:78px 0;position:relative;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Quicksand',sans-serif;font-weight:700;
+    padding:14px 28px;border-radius:999px;border:none;cursor:pointer;
+    font-size:.98rem;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--bubblegum);color:#fff;box-shadow:var(--shadow);}
+  .btn-primary:hover{background:var(--bubblegum-dark);}
+  .btn-ghost{background:#fff;color:var(--bubblegum-dark);box-shadow:0 8px 20px -10px rgba(58,36,80,.25);}
+
+  /* ===== NAV ===== */
+  .nav-wrap{position:sticky;top:0;z-index:100;padding:14px 20px 0;}
+  nav{
+    max-width:1120px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+    border-radius:999px;padding:10px 12px 10px 20px;
+    box-shadow:0 10px 30px -14px rgba(58,36,80,.35);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Baloo 2';font-weight:800;font-size:1.15rem;color:var(--bubblegum-dark);}
+  .logo-badge{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(160deg,var(--sun),var(--bubblegum));
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+  }
+  .nav-links{display:flex;gap:26px;font-weight:600;font-size:.92rem;}
+  .nav-links a{color:var(--plum-soft);transition:color .15s;}
+  .nav-links a:hover{color:var(--bubblegum-dark);}
+  .nav-cta{display:flex;align-items:center;gap:10px;}
+  .nav-cta .btn-primary{padding:10px 20px;font-size:.88rem;}
+  .burger{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--bubblegum-dark);}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;padding:64px 0 0;
+    background:linear-gradient(180deg,var(--sky-pink) 0%,var(--sky-lav) 45%,var(--sky-blue) 100%);
+  }
+  .sun{
+    position:absolute;top:-60px;right:-40px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff2c4,var(--sun) 60%);
+    box-shadow:0 0 0 22px rgba(255,209,102,.25),0 0 0 44px rgba(255,209,102,.12);
+    animation:spin 22s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .cloud{position:absolute;opacity:.9;animation:drift linear infinite;}
+  .cloud svg{width:100%;height:100%;}
+  @keyframes drift{from{transform:translateX(-40px);}to{transform:translateX(40px);}}
+  .cloud.c1{top:70px;left:4%;width:120px;height:60px;animation-duration:14s;}
+  .cloud.c2{top:150px;right:12%;width:90px;height:46px;animation-duration:18s;}
+  .cloud.c3{top:40px;left:38%;width:70px;height:36px;animation-duration:11s;opacity:.7;}
+
+  .hero-inner{
+    position:relative;z-index:2;max-width:760px;margin:0 auto;text-align:center;padding:30px 24px 0;
+  }
+  .hero-inner h1{
+    font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;color:var(--bubblegum-dark);
+    text-shadow:0 6px 0 rgba(255,255,255,.6);
+  }
+  .hero-inner h1 span{color:var(--plum);}
+  .hero-tag{margin:20px auto 30px;max-width:520px;color:var(--plum-soft);font-size:1.08rem;font-weight:600;}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .hero-stats{
+    position:relative;z-index:2;margin:56px auto 0;max-width:900px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 24px 0;
+  }
+  .stat-card{
+    background:rgba(255,255,255,.85);border-radius:20px;padding:18px 10px;text-align:center;
+    box-shadow:0 10px 24px -12px rgba(58,36,80,.3);
+  }
+  .stat-card b{display:block;font-family:'Baloo 2';font-size:1.5rem;color:var(--bubblegum-dark);}
+  .stat-card span{font-size:.78rem;color:var(--plum-soft);font-weight:600;}
+
+  .hill{position:relative;margin-top:60px;height:90px;overflow:hidden;}
+  .hill svg{position:absolute;bottom:0;width:100%;height:100%;}
+
+  /* cloud divider signature element */
+  .cloud-divider{width:100%;height:46px;display:block;margin-top:-2px;}
+
+  /* ===== CARDS / GRIDS ===== */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+
+  .bubble-card{
+    background:var(--card);border-radius:var(--radius-md);padding:28px 24px;
+    box-shadow:0 12px 28px -16px rgba(58,36,80,.25);
+    border:2px solid transparent;
+  }
+  .bubble-card .icon{
+    width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.5rem;margin-bottom:14px;
+  }
+  .bg-pink{background:var(--sky-pink);}
+  .bg-blue{background:var(--sky-lav);}
+  .bg-mint{background:#DFF6EA;}
+  .bg-sun{background:#FFF1CF;}
+
+  .about-section{background:#fff;}
+  .about-visual{
+    border-radius:var(--radius-lg);
+    background:linear-gradient(160deg,var(--sky-pink),var(--sky-blue));
+    min-height:340px;display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .about-visual .badge{
+    position:absolute;bottom:18px;left:18px;background:#fff;border-radius:16px;padding:12px 16px;
+    box-shadow:0 10px 22px -12px rgba(58,36,80,.35);font-weight:700;font-family:'Baloo 2';color:var(--bubblegum-dark);
+    font-size:.95rem;
+  }
+  .misi-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;}
+  .misi-list li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--plum-soft);}
+  .misi-list li::before{content:"🌟";flex-shrink:0;}
+
+  .program-section{background:linear-gradient(180deg,#fff,#FFF3F8);}
+  .program-card{position:relative;}
+  .program-card .age-badge{
+    position:absolute;top:-14px;right:20px;background:var(--bubblegum);color:#fff;
+    font-family:'Baloo 2';font-size:.82rem;padding:6px 14px;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .program-card ul{margin:12px 0 0;padding-left:20px;color:var(--plum-soft);font-weight:600;font-size:.92rem;line-height:1.7;}
+
+  .facility-section .grid-4 .bubble-card{text-align:center;padding:24px 16px;}
+  .facility-section .icon{margin:0 auto 12px;}
+
+  /* profile / staff */
+  .staff-card{text-align:center;}
+  .avatar{
+    width:88px;height:88px;border-radius:50%;margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Baloo 2';font-size:1.6rem;color:#fff;font-weight:700;
+  }
+  .staff-card h4{font-size:1.05rem;}
+  .staff-card .role{color:var(--bubblegum-dark);font-weight:700;font-size:.85rem;margin:4px 0 10px;text-transform:uppercase;letter-spacing:.05em;}
+  .staff-card p{color:var(--plum-soft);font-size:.9rem;line-height:1.6;margin:0;}
+
+  /* gallery */
+  .gallery-section{background:#fff;}
+  .gal-item{
+    border-radius:20px;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-family:'Baloo 2';text-align:center;padding:14px;gap:8px;
+  }
+  .gal-item span{font-size:2rem;}
+  .gal-item small{font-family:'Quicksand';font-weight:600;font-size:.78rem;opacity:.9;}
+
+  /* pengumuman */
+  .announce-section{background:linear-gradient(180deg,#FFF3F8,#fff);}
+  .announce-list{display:grid;gap:16px;max-width:760px;margin:0 auto;}
+  .announce-card{
+    display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:18px;padding:20px 22px;
+    box-shadow:0 10px 24px -14px rgba(58,36,80,.25);border-left:6px solid var(--sky-blue);
+  }
+  .announce-card.highlight{border-left-color:var(--bubblegum);background:#FFF3F8;}
+  .announce-date{
+    flex-shrink:0;width:64px;text-align:center;font-family:'Baloo 2';color:var(--bubblegum-dark);
+  }
+  .announce-date b{display:block;font-size:1.4rem;line-height:1;}
+  .announce-date span{font-size:.72rem;font-weight:700;color:var(--plum-soft);text-transform:uppercase;}
+  .announce-body .tag{
+    display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    background:var(--sky-lav);color:var(--plum-soft);padding:3px 10px;border-radius:999px;margin-bottom:6px;
+  }
+  .announce-card.highlight .tag{background:var(--bubblegum);color:#fff;}
+  .announce-body h4{font-size:1.02rem;margin-bottom:4px;}
+  .announce-body p{margin:0;color:var(--plum-soft);font-size:.88rem;line-height:1.6;}
+  .pill-now{background:var(--sun);color:var(--plum);font-size:.68rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-left:8px;}
+
+  /* PPDB */
+  .ppdb-section{background:linear-gradient(160deg,var(--bubblegum) 0%,var(--bubblegum-dark) 100%);color:#fff;}
+  .ppdb-section .section-head h2,.ppdb-section .section-head p{color:#fff;}
+  .ppdb-section .eyebrow{background:rgba(255,255,255,.22);color:#fff;}
+  .ppdb-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start;}
+  .ppdb-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-md);padding:26px;}
+  .ppdb-card h3{font-size:1.1rem;margin-bottom:14px;}
+  .step-list{list-style:none;margin:0;padding:0;counter-reset:step;display:grid;gap:14px;}
+  .step-list li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;font-weight:600;font-size:.92rem;}
+  .step-list li::before{
+    content:counter(step);flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--bubblegum-dark);
+    display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-size:.85rem;
+  }
+  .doc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .doc-list li{display:flex;gap:10px;font-weight:600;font-size:.92rem;}
+  .jalur-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .jalur-chip{background:rgba(255,255,255,.15);border-radius:14px;padding:12px 14px;font-weight:700;font-size:.85rem;}
+  .ppdb-cta{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;}
+  .ppdb-cta .btn-ghost{background:#fff;color:var(--bubblegum-dark);}
+  .ppdb-cta .btn-outline{background:transparent;border:2px solid #fff;color:#fff;}
+
+  /* testimoni */
+  .testi-section{background:#fff;}
+  .testi-card{position:relative;}
+  .testi-card p{font-style:italic;color:var(--plum-soft);line-height:1.7;font-weight:600;}
+  .testi-who{display:flex;align-items:center;gap:12px;margin-top:16px;}
+  .testi-who .dot{width:40px;height:40px;border-radius:50%;background:var(--sky-pink);display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';color:var(--bubblegum-dark);font-weight:700;}
+  .testi-who b{display:block;font-size:.92rem;}
+  .testi-who span{font-size:.78rem;color:var(--plum-soft);}
+
+  /* faq */
+  .faq-section{background:linear-gradient(180deg,#fff,#FFF3F8);}
+  .faq-item{background:#fff;border-radius:16px;box-shadow:0 8px 20px -14px rgba(58,36,80,.25);margin-bottom:12px;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:18px 22px;font-family:'Quicksand';font-weight:700;
+    font-size:.98rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--plum);
+  }
+  .faq-q .plus{transition:transform .2s;color:var(--bubblegum-dark);font-size:1.2rem;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;padding:0 22px;}
+  .faq-a p{margin:0 0 18px;color:var(--plum-soft);font-size:.92rem;line-height:1.7;}
+
+  /* contact */
+  .contact-section{background:#fff;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .contact-card{background:var(--sky-pink);border-radius:var(--radius-lg);padding:34px;}
+  .contact-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+  .contact-row .ic{
+    width:42px;height:42px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-size:1.1rem;
+  }
+  .contact-row b{display:block;font-size:.95rem;}
+  .contact-row span{color:var(--plum-soft);font-size:.88rem;}
+  .map-frame{border-radius:var(--radius-lg);overflow:hidden;min-height:340px;box-shadow:0 14px 30px -16px rgba(58,36,80,.35);}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;display:block;}
+
+  footer{background:var(--plum);color:#fff;padding:50px 0 24px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px;}
+  footer h4{font-size:.95rem;margin-bottom:14px;color:var(--sun);}
+  footer p,footer li{color:#D9CCE6;font-size:.88rem;line-height:1.8;}
+  footer ul{list-style:none;padding:0;margin:0;}
+  footer a{color:#D9CCE6;}
+  footer a:hover{color:var(--sun);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;text-align:center;font-size:.8rem;color:#B9A8CB;}
+
+  .wa-float{
+    position:fixed;bottom:22px;right:22px;z-index:200;background:#25D366;color:#fff;
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;box-shadow:0 12px 26px -10px rgba(0,0,0,.4);
+  }
+
+  @media(max-width:920px){
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .grid-2,.grid-3,.grid-4,.ppdb-grid,.contact-grid,.footer-grid{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .jalur-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sun,.cloud{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<div class="nav-wrap">
+  <nav>
+    <div class="logo"><span class="logo-badge">🌸</span> TK KARTINI</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#profil">Profil</a>
+      <a href="#program">Program</a>
+      <a href="#pengelola">Pengelola</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#pengumuman">Pengumuman</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#ppdb" class="btn btn-primary">Daftar Sekarang</a>
+      <button class="burger" id="burgerBtn">☰</button>
+    </div>
+  </nav>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="beranda">
+  <div class="sun"></div>
+  <div class="cloud c1"><svg viewBox="0 0 120 60"><ellipse cx="30" cy="40" rx="30" ry="18" fill="#fff"/><ellipse cx="60" cy="28" rx="26" ry="22" fill="#fff"/><ellipse cx="90" cy="40" rx="24" ry="16" fill="#fff"/></svg></div>
+  <div class="cloud c2"><svg viewBox="0 0 120 60"><ellipse cx="30" cy="40" rx="30" ry="18" fill="#fff"/><ellipse cx="60" cy="28" rx="26" ry="22" fill="#fff"/><ellipse cx="90" cy="40" rx="24" ry="16" fill="#fff"/></svg></div>
+  <div class="cloud c3"><svg viewBox="0 0 120 60"><ellipse cx="30" cy="40" rx="30" ry="18" fill="#fff"/><ellipse cx="60" cy="28" rx="26" ry="22" fill="#fff"/><ellipse cx="90" cy="40" rx="24" ry="16" fill="#fff"/></svg></div>
+
+  <div class="hero-inner">
+    <div class="eyebrow">✨ PAUD Formal · Kelompok A &amp; B</div>
+    <h1>Tumbuh Ceria di <span>TK Kartini</span></h1>
+    <p class="hero-tag">Sekolah taman kanak-kanak di Kelurahan Kadolokatapi, Kecamatan Wolio, Kota Baubau — tempat anak bermain, belajar, dan bersinar seperti langit cerah setiap hari.</p>
+    <div class="hero-btns">
+      <a href="#ppdb" class="btn btn-primary">📝 Pendaftaran Murid Baru</a>
+      <a href="#kontak" class="btn btn-ghost">📞 Hubungi Kami</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card"><b>2</b><span>Kelompok Belajar</span></div>
+    <div class="stat-card"><b>6</b><span>Tenaga Pendidik</span></div>
+    <div class="stat-card"><b>100%</b><span>Kurikulum Merdeka</span></div>
+    <div class="stat-card"><b>Baubau</b><span>Kadolokatapi, Wolio</span></div>
+  </div>
+
+  <div class="hill">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,60 C200,120 400,0 620,60 C840,120 1000,20 1200,70 L1200,120 L0,120 Z" fill="#7BD9AE" opacity="0.55"/>
+      <path d="M0,90 C220,40 420,110 660,80 C880,55 1040,110 1200,90 L1200,120 L0,120 Z" fill="#5FC79A"/>
+    </svg>
+  </div>
+</header>
+
+<svg class="cloud-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,20 Q50,0 100,20 T200,20 T300,20 T400,20 T500,20 T600,20 T700,20 T800,20 T900,20 T1000,20 T1100,20 T1200,20 L1200,46 L0,46 Z" fill="#FFFFFF"/></svg>
+
+<!-- ===== PROFIL SEKOLAH ===== -->
+<section class="about-section" id="profil">
+  <div class="container grid-2" style="align-items:center;">
+    <div>
+      <div class="eyebrow">🏫 Profil Sekolah</div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);">Sejarah &amp; Identitas Kami</h2>
+      <p style="color:var(--plum-soft);margin-top:14px;line-height:1.8;">TK Kartini didirikan oleh warga dan tokoh pendidikan Kelurahan Kadolokatapi sebagai wadah pendidikan anak usia dini yang ramah, islami-kebangsaan, dan berorientasi pada tumbuh kembang holistik anak. Sejak berdiri, sekolah ini konsisten membina anak usia 4–6 tahun melalui pembelajaran berbasis bermain (play-based learning) yang mengacu pada Kurikulum Merdeka PAUD.</p>
+      <p style="color:var(--plum-soft);margin-top:10px;line-height:1.8;">Berlokasi strategis di jantung Kecamatan Wolio, TK Kartini menjadi pilihan keluarga di Baubau yang menginginkan fondasi pendidikan awal yang hangat, aman, dan menyenangkan bagi buah hati mereka.</p>
+      <h3 style="margin-top:26px;font-size:1.1rem;color:var(--bubblegum-dark);">Visi</h3>
+      <p style="color:var(--plum-soft);margin-top:6px;">Mewujudkan generasi anak usia dini yang ceria, mandiri, berakhlak mulia, dan siap mengeksplorasi dunia dengan rasa ingin tahu yang sehat.</p>
+      <h3 style="margin-top:22px;font-size:1.1rem;color:var(--bubblegum-dark);">Misi</h3>
+      <ul class="misi-list">
+        <li>Menyelenggarakan pembelajaran berbasis bermain yang menstimulasi 6 aspek perkembangan anak.</li>
+        <li>Menanamkan nilai agama, budi pekerti, dan kecintaan pada budaya lokal Buton sejak dini.</li>
+        <li>Membangun kemitraan aktif antara sekolah, keluarga, dan masyarakat Kadolokatapi.</li>
+        <li>Menyediakan lingkungan belajar yang aman, inklusif, dan penuh kasih sayang.</li>
+      </ul>
+    </div>
+    <div class="about-visual">
+      <span style="font-size:5.5rem;">🎠</span>
+      <div class="badge">📍 Kadolokatapi, Wolio, Baubau</div>
+    </div>
+  </div>
+</section>
+
+<svg class="cloud-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,20 Q50,40 100,20 T200,20 T300,20 T400,20 T500,20 T600,20 T700,20 T800,20 T900,20 T1000,20 T1100,20 T1200,20 L1200,0 L0,0 Z" fill="#FFF3F8"/></svg>
+
+<!-- ===== PROGRAM ===== -->
+<section class="program-section" id="program">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">📚 Program &amp; Kurikulum</div>
+      <h2>Belajar Sambil Bermain</h2>
+      <p>Kurikulum Merdeka PAUD dengan tiga elemen capaian pembelajaran: Nilai Agama &amp; Budi Pekerti, Jati Diri, serta Dasar-Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa, dan Seni (STEAM).</p>
+    </div>
+    <div class="grid-2" style="margin-bottom:22px;">
+      <div class="bubble-card program-card">
+        <span class="age-badge">Usia 4–5 tahun</span>
+        <div class="icon bg-pink">🧸</div>
+        <h3>Kelompok A</h3>
+        <ul>
+          <li>Pengenalan huruf, angka &amp; warna melalui permainan</li>
+          <li>Motorik kasar-halus: menari, meronce, menggunting</li>
+          <li>Pembiasaan doa harian &amp; adab sehari-hari</li>
+          <li>Sentra balok, sentra seni, dan sentra alam</li>
+        </ul>
+      </div>
+      <div class="bubble-card program-card">
+        <span class="age-badge">Usia 5–6 tahun</span>
+        <div class="icon bg-blue">🎒</div>
+        <h3>Kelompok B</h3>
+        <ul>
+          <li>Kesiapan calistung dasar menuju jenjang SD</li>
+          <li>Proyek tematik &amp; eksperimen sains sederhana</li>
+          <li>Latihan kemandirian &amp; kepemimpinan kecil</li>
+          <li>Pentas seni &amp; kunjungan edukatif rutin</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="bubble-card">
+        <div class="icon bg-mint">🕌</div>
+        <h4>Bina Iman Anak</h4>
+        <p style="color:var(--plum-soft);font-size:.9rem;margin-top:8px;">Hafalan doa, surat pendek, dan praktik ibadah sesuai usia.</p>
+      </div>
+      <div class="bubble-card">
+        <div class="icon bg-sun">🎨</div>
+        <h4>Ekstrakurikuler Seni</h4>
+        <p style="color:var(--plum-soft);font-size:.9rem;margin-top:8px;">Melukis, mewarnai, tari kreasi, dan bernyanyi bersama.</p>
+      </div>
+      <div class="bubble-card">
+        <div class="icon bg-pink">🤸</div>
+        <h4>Motorik &amp; Kesehatan</h4>
+        <p style="color:var(--plum-soft);font-size:.9rem;margin-top:8px;">Senam pagi, permainan outdoor, dan pemeriksaan kesehatan berkala.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FASILITAS ===== -->
+<section class="facility-section" id="fasilitas">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">🏡 Fasilitas</div>
+      <h2>Ruang Belajar yang Ceria &amp; Aman</h2>
+    </div>
+    <div class="grid-4">
+      <div class="bubble-card"><div class="icon bg-pink">🏫</div><h4 style="font-size:.95rem;">Ruang Kelas Ber-AC</h4></div>
+      <div class="bubble-card"><div class="icon bg-blue">🛝</div><h4 style="font-size:.95rem;">Area Bermain Outdoor</h4></div>
+      <div class="bubble-card"><div class="icon bg-mint">📖</div><h4 style="font-size:.95rem;">Sudut Baca &amp; Perpustakaan Mini</h4></div>
+      <div class="bubble-card"><div class="icon bg-sun">🍎</div><h4 style="font-size:.95rem;">Ruang Makan Sehat</h4></div>
+      <div class="bubble-card"><div class="icon bg-pink">🧼</div><h4 style="font-size:.95rem;">Toilet Ramah Anak</h4></div>
+      <div class="bubble-card"><div class="icon bg-blue">🚑</div><h4 style="font-size:.95rem;">UKS Mini</h4></div>
+      <div class="bubble-card"><div class="icon bg-mint">🎵</div><h4 style="font-size:.95rem;">Ruang Seni &amp; Musik</h4></div>
+      <div class="bubble-card"><div class="icon bg-sun">🚸</div><h4 style="font-size:.95rem;">Area Antar-Jemput Aman</h4></div>
+    </div>
+  </div>
+</section>
+
+<svg class="cloud-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,20 Q50,0 100,20 T200,20 T300,20 T400,20 T500,20 T600,20 T700,20 T800,20 T900,20 T1000,20 T1100,20 T1200,20 L1200,46 L0,46 Z" fill="#fff"/></svg>
+
+<!-- ===== PROFIL PENGELOLA ===== -->
+<section id="pengelola" style="background:#fff;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">👩‍🏫 Profil Pengelola</div>
+      <h2>Tim di Balik TK Kartini</h2>
+      <p>Dikelola oleh tenaga pendidik berpengalaman yang berdedikasi penuh pada tumbuh kembang anak usia dini.</p>
+    </div>
+    <div class="grid-4">
+      <div class="bubble-card staff-card">
+        <div class="avatar" style="background:linear-gradient(160deg,var(--bubblegum),var(--bubblegum-dark));">SN</div>
+        <h4>Sitti Nurhalisa, S.Pd</h4>
+        <div class="role">Kepala Sekolah</div>
+        <p>Berpengalaman lebih dari 10 tahun di bidang PAUD, aktif dalam pelatihan Kurikulum Merdeka tingkat kota.</p>
+      </div>
+      <div class="bubble-card staff-card">
+        <div class="avatar" style="background:linear-gradient(160deg,var(--sky-blue),#4FA8E0);">AR</div>
+        <h4>Andi Ramlah, S.Pd.AUD</h4>
+        <div class="role">Ketua Yayasan</div>
+        <p>Penggagas berdirinya TK Kartini, fokus pada pengembangan pendidikan berbasis komunitas di Kadolokatapi.</p>
+      </div>
+      <div class="bubble-card staff-card">
+        <div class="avatar" style="background:linear-gradient(160deg,var(--mint),#3FAE7C);">WY</div>
+        <h4>Wa Ode Yuliana, S.Pd</h4>
+        <div class="role">Guru Kelompok A</div>
+        <p>Spesialis stimulasi motorik &amp; bahasa untuk anak usia 4–5 tahun.</p>
+      </div>
+      <div class="bubble-card staff-card">
+        <div class="avatar" style="background:linear-gradient(160deg,var(--sun),#E8A93D);">LM</div>
+        <h4>La Ode Muslimin, S.Pd</h4>
+        <div class="role">Guru Kelompok B</div>
+        <p>Mendampingi kesiapan calistung dan proyek tematik anak usia 5–6 tahun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERI ===== -->
+<section class="gallery-section" id="galeri">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">📸 Galeri Kegiatan</div>
+      <h2>Momen Ceria di TK Kartini</h2>
+    </div>
+    <div class="grid-4">
+      <div class="gal-item" style="background:linear-gradient(160deg,var(--bubblegum),var(--bubblegum-dark));"><span>🎨</span><small>Kelas Melukis</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,var(--sky-blue),#4FA8E0);"><span>🤸</span><small>Senam Pagi</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,var(--mint),#3FAE7C);"><span>🕌</span><small>Praktik Ibadah</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,var(--sun),#E8A93D);"><span>🎤</span><small>Pentas Seni</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,#B79CFF,#8A63E0);"><span>🧩</span><small>Sentra Balok</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,#FF9EAE,#E85F72);"><span>🌱</span><small>Sentra Alam</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,#7FD8D8,#37A7A7);"><span>📖</span><small>Sudut Baca</small></div>
+      <div class="gal-item" style="background:linear-gradient(160deg,#FFC48C,#E88F3D);"><span>🎂</span><small>Perayaan Ulang Tahun</small></div>
+    </div>
+  </div>
+</section>
+
+<svg class="cloud-divider" viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,20 Q50,40 100,20 T200,20 T300,20 T400,20 T500,20 T600,20 T700,20 T800,20 T900,20 T1000,20 T1100,20 T1200,20 L1200,0 L0,0 Z" fill="#FFF3F8"/></svg>
+
+<!-- ===== PENGUMUMAN ===== -->
+<section class="announce-section" id="pengumuman">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">📢 Pengumuman</div>
+      <h2>Info Terbaru Penerimaan Murid Baru</h2>
+      <p>Rangkaian jadwal PPDB TK Kartini Tahun Ajaran 2026/2027, mengacu pada kalender pendidikan nasional.</p>
+    </div>
+    <div class="announce-list">
+      <div class="announce-card">
+        <div class="announce-date"><b>25</b><span>Mei</span></div>
+        <div class="announce-body">
+          <span class="tag">Pendaftaran</span>
+          <h4>Pembukaan Pendaftaran Murid Baru TA 2026/2027</h4>
+          <p>Pendaftaran dibuka untuk Kelompok A dan Kelompok B melalui jalur reguler dan afirmasi.</p>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-date"><b>30</b><span>Jun</span></div>
+        <div class="announce-body">
+          <span class="tag">Pendaftaran</span>
+          <h4>Batas Akhir Pendaftaran &amp; Verifikasi Berkas</h4>
+          <p>Orang tua diimbau melengkapi berkas (KK, Akta Kelahiran, KIA/NIK) sebelum batas waktu.</p>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-date"><b>06–08</b><span>Jul</span></div>
+        <div class="announce-body">
+          <span class="tag">Seleksi</span>
+          <h4>Observasi &amp; Seleksi Calon Murid</h4>
+          <p>Sesi perkenalan dan observasi tumbuh kembang anak bersama guru pendamping.</p>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-date"><b>10</b><span>Jul</span></div>
+        <div class="announce-body">
+          <span class="tag">Hasil Seleksi</span>
+          <h4>Pengumuman Daftar Siswa Diterima</h4>
+          <p>Daftar siswa yang lolos diumumkan melalui papan pengumuman sekolah dan grup WhatsApp wali murid.</p>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-date"><b>11–12</b><span>Jul</span></div>
+        <div class="announce-body">
+          <span class="tag">Daftar Ulang</span>
+          <h4>Daftar Ulang Siswa Diterima</h4>
+          <p>Orang tua siswa yang diterima wajib melakukan daftar ulang di sekretariat sekolah.</p>
+        </div>
+      </div>
+      <div class="announce-card">
+        <div class="announce-date"><b>13–17</b><span>Jul</span></div>
+        <div class="announce-body">
+          <span class="tag">MPLS</span>
+          <h4>Masa Pengenalan Lingkungan Sekolah (MPLS)</h4>
+          <p>Pekan pengenalan lingkungan sekolah yang ramah dan menyenangkan bagi murid baru.</p>
+        </div>
+      </div>
+      <div class="announce-card highlight">
+        <div class="announce-date"><b>20</b><span>Jul</span></div>
+        <div class="announce-body">
+          <span class="tag">Hari Pertama Sekolah</span>
+          <h4>Awal Kegiatan Belajar Mengajar TA 2026/2027 <span class="pill-now">Besok!</span></h4>
+          <p>Kegiatan belajar mengajar resmi dimulai hari Senin, 20 Juli 2026. Selamat datang, adik-adik!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PPDB ===== -->
+<section class="ppdb-section" id="ppdb">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">📝 Pendaftaran Murid Baru</div>
+      <h2>Cara Mendaftar di TK Kartini</h2>
+      <p>Ikuti langkah mudah berikut untuk mendaftarkan buah hati Anda. Kuota terbatas setiap tahun ajaran.</p>
+    </div>
+    <div class="ppdb-grid">
+      <div class="ppdb-card">
+        <h3>🪜 Alur Pendaftaran</h3>
+        <ol class="step-list">
+          <li>Hubungi sekretariat sekolah via telepon/WhatsApp untuk info formulir.</li>
+          <li>Isi formulir pendaftaran dan lengkapi berkas persyaratan.</li>
+          <li>Serahkan berkas ke sekolah untuk diverifikasi panitia PPDB.</li>
+          <li>Ikuti sesi observasi/perkenalan singkat bersama calon murid.</li>
+          <li>Pantau pengumuman hasil seleksi pada tanggal yang ditentukan.</li>
+          <li>Lakukan daftar ulang bila dinyatakan diterima.</li>
+        </ol>
+        <div class="jalur-grid">
+          <div class="jalur-chip">📍 Jalur Reguler (Zonasi Kelurahan)</div>
+          <div class="jalur-chip">🤝 Jalur Afirmasi</div>
+          <div class="jalur-chip">👨‍👩‍👧 Jalur Anak Guru/Tenaga Kependidikan</div>
+          <div class="jalur-chip">🔁 Jalur Pindah Domisili Orang Tua</div>
+        </div>
+      </div>
+      <div class="ppdb-card">
+        <h3>📄 Persyaratan Berkas</h3>
+        <ul class="doc-list">
+          <li>✅ Fotokopi Akta Kelahiran</li>
+          <li>✅ Fotokopi Kartu Keluarga (KK)</li>
+          <li>✅ Fotokopi KIA/NIK anak</li>
+          <li>✅ Pas foto anak 3x4 (2 lembar)</li>
+          <li>✅ Buku KIA/catatan kesehatan (jika ada)</li>
+        </ul>
+        <h3 style="margin-top:22px;">📅 Usia Calon Murid</h3>
+        <p style="font-size:.9rem;opacity:.9;">Kelompok A: 4–5 tahun &nbsp;•&nbsp; Kelompok B: 5–6 tahun (per Juli tahun ajaran berjalan)</p>
+        <div class="ppdb-cta">
+          <a href="https://wa.me/6285274971729?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20murid%20baru%20di%20TK%20Kartini" target="_blank" class="btn btn-ghost">💬 Daftar via WhatsApp</a>
+          <a href="tel:085274971729" class="btn btn-outline">📞 Telepon Sekolah</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONI ===== -->
+<section class="testi-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">💬 Kata Orang Tua</div>
+      <h2>Cerita dari Wali Murid</h2>
+    </div>
+    <div class="grid-3">
+      <div class="bubble-card testi-card">
+        <p>"Anak saya jadi lebih percaya diri dan senang bercerita tentang kegiatan di sekolah setiap hari."</p>
+        <div class="testi-who"><div class="dot">RN</div><div><b>Bu Rina</b><span>Wali Murid Kelompok A</span></div></div>
+      </div>
+      <div class="bubble-card testi-card">
+        <p>"Guru-gurunya sangat sabar dan komunikatif. Perkembangan anak selalu diinformasikan dengan baik."</p>
+        <div class="testi-who"><div class="dot">HS</div><div><b>Pak Hasan</b><span>Wali Murid Kelompok B</span></div></div>
+      </div>
+      <div class="bubble-card testi-card">
+        <p>"Suasana sekolahnya ceria dan bersih, anak-anak selalu semangat berangkat ke TK Kartini."</p>
+        <div class="testi-who"><div class="dot">FT</div><div><b>Bu Fitri</b><span>Wali Murid Kelompok A</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq-section">
+  <div class="container" style="max-width:760px;">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">❓ FAQ</div>
+      <h2>Pertanyaan yang Sering Diajukan</h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Apakah TK Kartini menerima murid pindahan di tengah tahun ajaran? <span class="plus">＋</span></button>
+      <div class="faq-a"><p>Ya, selama kuota kelas masih tersedia. Silakan hubungi sekretariat sekolah untuk pengecekan kuota terkini.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Berapa jam belajar setiap harinya? <span class="plus">＋</span></button>
+      <div class="faq-a"><p>Kegiatan belajar berlangsung Senin–Jumat, pukul 07.30–10.30 WITA, dengan jadwal ekstrakurikuler tambahan di hari tertentu.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Apakah ada seragam sekolah? <span class="plus">＋</span></button>
+      <div class="faq-a"><p>Ada, terdiri dari seragam harian, olahraga, dan batik yang dapat diperoleh melalui sekolah saat daftar ulang.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Bagaimana jika anak belum genap 4 tahun saat pendaftaran? <span class="plus">＋</span></button>
+      <div class="faq-a"><p>Orang tua dapat berkonsultasi dengan panitia PPDB untuk opsi kelas pra-Kelompok A sesuai kesiapan anak.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section class="contact-section" id="kontak">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="margin-left:auto;margin-right:auto;">📍 Kontak Kami</div>
+      <h2>Kunjungi &amp; Hubungi TK Kartini</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="ic">📍</div>
+          <div><b>Alamat</b><br><span>Kelurahan Kadolokatapi, Kecamatan Wolio, Kota Baubau, Sulawesi Tenggara</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">📞</div>
+          <div><b>Telepon / WhatsApp</b><br><span>0852-7497-1729</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">⏰</div>
+          <div><b>Jam Operasional</b><br><span>Senin–Jumat, 07.30–13.00 WITA</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="ic">✉️</div>
+          <div><b>Sekretariat</b><br><span>Terbuka untuk kunjungan &amp; konsultasi PPDB setiap hari kerja</span></div>
+        </div>
+        <a href="https://wa.me/6285274971729" target="_blank" class="btn btn-primary" style="margin-top:10px;">💬 Chat WhatsApp Sekarang</a>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps?q=Kadolokatapi%2C%20Wolio%2C%20Baubau%2C%20Sulawesi%20Tenggara&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:12px;"><span class="logo-badge">🌸</span> TK KARTINI</div>
+        <p>Sekolah taman kanak-kanak ceria di Kelurahan Kadolokatapi, Kecamatan Wolio, Kota Baubau — membentuk fondasi tumbuh kembang anak sejak usia dini.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#profil">Profil Sekolah</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#pengelola">Profil Pengelola</a></li>
+          <li><a href="#pengumuman">Pengumuman</a></li>
+          <li><a href="#ppdb">Pendaftaran</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>📍 Kadolokatapi, Wolio, Baubau</li>
+          <li>📞 0852-7497-1729</li>
+          <li>⏰ Senin–Jumat, 07.30–13.00 WITA</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 TK Kartini — Kadolokatapi, Wolio, Baubau. Dibuat dengan ❤️ untuk generasi ceria.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285274971729" target="_blank" title="Chat WhatsApp">💬</a>
+
+<script>
+  // mobile nav toggle
+  const burger = document.getElementById('burgerBtn');
+  const links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const isOpen = links.style.display === 'flex';
+    links.style.display = isOpen ? 'none' : 'flex';
+    links.style.cssText += isOpen ? '' : 'position:absolute;top:64px;left:20px;right:20px;background:#fff;flex-direction:column;padding:20px;border-radius:20px;box-shadow:0 14px 30px -14px rgba(58,36,80,.35);';
+  });
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+      if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+</script>
+
+</body>
+</html>
